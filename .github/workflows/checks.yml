@@ -22,6 +22,16 @@ jobs:
       uses: open-telemetry/weaver/.github/actions/setup-weaver@51a5bf95bdbb2e20fb6e16638e6bbe7dde911e93 # v0.28.0
     - name: verify template packages
       run: ./buildscripts/test_weaver_templates.sh
+  typescript-output-check:
+    runs-on: ubuntu-latest
+    steps:
+    - name: check out code
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    # Uses the Node.js preinstalled on the runner; the TypeScript version is pinned in the script.
+    - name: type-check generated typescript
+      run: ./buildscripts/check_typescript_output.sh
   policy-packages-check:
     runs-on: ubuntu-latest
     steps:

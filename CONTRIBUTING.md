@@ -70,6 +70,8 @@ Templates are divided into two categories:
 
 To run the tests for a given template package, you can run `make test-templates` from the root, or run `buildscripts/test_weaver_templates.sh` directly either within the template package directory or at the root of this repository.
 
+The TypeScript a codegen package is expected to generate is also type-checked in strict mode: run `make test-typescript` from the root. It needs Node.js, so `make test` does not run it; CI runs it as its own job.
+
 ### Anatomy of a template package
 
 - `weaver.yaml`: Configuration for how to interact with template schema and which files to generate.

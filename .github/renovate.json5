@@ -4,6 +4,16 @@
     "config:best-practices",
     "helpers:pinGitHubActionDigestsToSemver"
   ],
+  "customManagers": [
+    {
+      // TYPESCRIPT_VERSION in the script that type-checks generated TypeScript.
+      "customType": "regex",
+      "managerFilePatterns": ["/^buildscripts/check_typescript_output\\.sh$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+TYPESCRIPT_VERSION=(?<currentValue>\\S+)"
+      ]
+    }
+  ],
   "packageRules": [
     {
       "groupName": "all patch versions",

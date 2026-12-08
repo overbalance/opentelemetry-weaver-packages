@@ -1,4 +1,4 @@
-.PHONY: test test-policies test-templates update-test-output chlog-update
+.PHONY: test test-policies test-templates test-typescript update-test-output chlog-update
 
 test: test-policies test-templates
 
@@ -7,6 +7,11 @@ test-policies:
 
 test-templates:
 	./buildscripts/test_weaver_templates.sh
+
+# Type-check the TypeScript codegen packages' expected output. Needs Node.js, so it is
+# not part of `test`; CI runs it as its own job.
+test-typescript:
+	./buildscripts/check_typescript_output.sh
 
 # Regenerate every template test's expected/ from the freshly generated output.
 update-test-output:
