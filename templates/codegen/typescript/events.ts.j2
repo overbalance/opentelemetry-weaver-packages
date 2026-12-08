@@ -1,0 +1,9 @@
+{%- import 'docstring.ts.j2' as d -%}
+{%- import 'header.ts.j2' as h -%}
+{{ h.header("events.ts.j2") }}
+
+{% for event in ctx.events %}
+{{ d.docstring(event, "event") }}
+export const {{ params.event_prefix }}{{ event.name | screaming_snake_case }} = '{{ event.name }}' as const;
+
+{% endfor %}

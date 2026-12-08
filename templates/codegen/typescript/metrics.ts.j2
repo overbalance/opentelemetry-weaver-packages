@@ -1,0 +1,9 @@
+{%- import 'docstring.ts.j2' as d -%}
+{%- import 'header.ts.j2' as h -%}
+{{ h.header("metrics.ts.j2") }}
+
+{% for metric in ctx.metrics %}
+{{ d.docstring(metric, "metric") }}
+export const {{ params.metric_prefix }}{{ metric.name | screaming_snake_case }} = '{{ metric.name }}' as const;
+
+{% endfor %}

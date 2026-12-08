@@ -2,15 +2,23 @@
 # See README.md for what this package generates and full parameter docs.
 # Override params per registry via `--param key=value` or `--params <file>`.
 params:
+  # Output toggles
+  generate_attributes: true
+  generate_metrics: true
+  generate_events: true
+
   # Selection
   stable_only: false
   exclude_deprecated: false
   exclude_root_namespace: []
   include_keys: []
   exclude_keys: []
+  include_imported: false
 
   # Naming
   attribute_prefix: ATTR_
+  metric_prefix: METRIC_
+  event_prefix: EVENT_
 
   # Doc comments
   header_lines: []
@@ -18,15 +26,40 @@ params:
   emphasize_rfc2119: false
 
 templates:
+  # One file per signal type. Each filter yields an empty list when nothing is
+  # selected, so a registry without metrics (say) gets no metrics.ts.
   - template: attributes.ts.j2
+    when: $generate_attributes
     filter: |-
       semconv_attributes({v2: true, stable_only: $stable_only, exclude_deprecated: $exclude_deprecated, exclude_root_namespace: $exclude_root_namespace})
       | map(select(.key as $key | ($include_keys | length) == 0 or ($include_keys | any(. == $key))))
       | map(select(.key as $key | $exclude_keys | any(. == $key) | not))
       | sort_by(.key)
-      | {attributes: .}
-    application_mode: single
+      | if length == 0 then [] else [{attributes: .}] end
+    application_mode: each
     file_name: attributes.ts
+
+  # Metrics and events can come from a dependency through `imports`; those are
+  # skipped unless `include_imported` is set.
+  - template: metrics.ts.j2
+    when: $generate_metrics
+    filter: |-
+      semconv_signal("metric"; {v2: true, stable_only: $stable_only, exclude_deprecated: $exclude_deprecated, exclude_root_namespace: $exclude_root_namespace})
+      | map(select($include_imported or (.provenance.source | not)))
+      | sort_by(.name)
+      | if length == 0 then [] else [{metrics: .}] end
+    application_mode: each
+    file_name: metrics.ts
+
+  - template: events.ts.j2
+    when: $generate_events
+    filter: |-
+      semconv_signal("event"; {v2: true, stable_only: $stable_only, exclude_deprecated: $exclude_deprecated, exclude_root_namespace: $exclude_root_namespace})
+      | map(select($include_imported or (.provenance.source | not)))
+      | sort_by(.name)
+      | if length == 0 then [] else [{events: .}] end
+    application_mode: each
+    file_name: events.ts
 
 # https://github.com/open-telemetry/weaver/blob/main/crates/weaver_forge/README.md#comment-filter
 comment_formats:

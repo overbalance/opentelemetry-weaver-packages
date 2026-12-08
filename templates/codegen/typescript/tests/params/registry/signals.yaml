@@ -1,0 +1,38 @@
+file_format: definition/2
+metrics:
+  - name: myapp.task.count
+    instrument: counter
+    unit: "{task}"
+    stability: stable
+    brief: Number of tasks run.
+  - name: myapp.task.duration
+    instrument: histogram
+    unit: s
+    stability: development
+    brief: Duration of a task.
+    note: Measured from when the task starts running, and MUST NOT include time spent queued.
+  - name: myapp.task.time
+    instrument: histogram
+    unit: s
+    stability: development
+    brief: Duration of a task.
+    deprecated:
+      reason: renamed
+      renamed_to: myapp.task.duration
+      note: Replaced by `myapp.task.duration`.
+events:
+  - name: myapp.task.started
+    stability: stable
+    brief: Emitted when a task starts running.
+    attributes:
+  - name: myapp.task.retried
+    stability: development
+    brief: Emitted when a task is retried.
+    note: Instrumentation SHOULD emit it once per retry.
+  - name: myapp.task.restarted
+    stability: development
+    brief: Emitted when a task is restarted.
+    deprecated:
+      reason: renamed
+      renamed_to: myapp.task.retried
+      note: Replaced by `myapp.task.retried`.

@@ -18,3 +18,11 @@ attribute_groups:
     attributes:
       - ref: server.address
       - ref: server.port
+metrics:
+  - name: server.request.count
+    instrument: counter
+    unit: "{request}"
+    stability: stable
+    brief: Number of requests the server handled.
+    attributes:
+      - ref: server.address

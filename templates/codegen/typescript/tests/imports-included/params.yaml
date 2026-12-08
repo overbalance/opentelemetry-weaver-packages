@@ -1,0 +1,3 @@
+# Same registry as tests/imports, generating the metrics it imports too.
+params:
+  include_imported: true

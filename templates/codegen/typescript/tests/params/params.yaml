@@ -5,6 +5,8 @@ params:
   exclude_deprecated: true
   exclude_keys: ["myapp.task.cancelled"]
   attribute_prefix: KEY_
+  metric_prefix: METRIC_NAME_
+  generate_events: false
   header_lines:
     - "Copyright Example Authors"
     - ""

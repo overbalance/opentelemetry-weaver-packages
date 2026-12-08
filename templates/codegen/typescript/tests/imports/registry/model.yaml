@@ -2,6 +2,8 @@ file_format: definition/2
 imports:
   attribute_groups:
     - "server"
+  metrics:
+    - "server.*"
 attributes:
   - key: myapp.session.id
     type: string

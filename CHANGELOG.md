@@ -13,6 +13,10 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   convention registry's attributes: key constants, template-attribute key
   builders and enum member constants, with JSDoc from each definition.
   ([#106](https://github.com/open-telemetry/opentelemetry-weaver-packages/issues/106))
+- `codegen/typescript`: Generate metric and event name constants, with
+  `generate_*` toggles, `metric_prefix` / `event_prefix` and `include_imported`.
+  Files with nothing to generate are skipped.
+  ([#106](https://github.com/open-telemetry/opentelemetry-weaver-packages/issues/106))
 - `docs/markdown`: Generates Markdown documentation for a semantic convention
   registry - namespace-first pages for attributes, spans, metrics, events, and
   entities, plus embeddable snippet tables and configurable cross-registry
